@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrepAI - Interview Analytics</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg:#0b1622;
+    --sidebar:#0e1b2a;
+    --card:#132536;
+    --card2:#162b3f;
+    --border:#1e364d;
+    --blue:#2f8cff;
+    --green:#12c48b;
+    --yellow:#f5a524;
+    --text:#eaf2ff;
+    --muted:#7f9bb8;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+    display:flex;
+    background:linear-gradient(180deg,#081420,#0b1622);
+    color:var(--text);
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:250px;
+    background:var(--sidebar);
+    padding:30px 20px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    border-right:1px solid rgba(255,255,255,0.05);
+}
+
+.logo{
+    font-weight:700;
+    font-size:20px;
+    margin-bottom:40px;
+}
+
+.nav a{
+    display:block;
+    padding:12px 15px;
+    border-radius:10px;
+    text-decoration:none;
+    color:var(--muted);
+    margin-bottom:10px;
+}
+
+.nav a.active{
+    background:rgba(47,140,255,0.15);
+    color:white;
+}
+
+.profile{
+    margin-top:30px;
+    padding-top:20px;
+    border-top:1px solid rgba(255,255,255,0.05);
+}
+
+.profile img{
+    width:50px;
+    border-radius:50%;
+    margin-bottom:10px;
+}
+
+/* MAIN */
+.main{
+    flex:1;
+    padding:40px 50px;
+}
+
+/* HEADER */
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.header h1{
+    font-size:34px;
+    font-weight:800;
+}
+
+.subtitle{
+    color:var(--muted);
+    margin-top:8px;
+}
+
+/* METRIC CARDS */
+.metrics{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    margin-bottom:35px;
+}
+
+.card{
+    background:var(--card);
+    padding:25px;
+    border-radius:18px;
+    border:1px solid var(--border);
+}
+
+.card h4{
+    color:var(--muted);
+    margin-bottom:10px;
+}
+
+.card .big{
+    font-size:28px;
+    font-weight:700;
+}
+
+.progress{
+    height:6px;
+    background:#0e1c2b;
+    border-radius:10px;
+    margin-top:15px;
+    overflow:hidden;
+}
+
+.progress span{
+    display:block;
+    height:100%;
+    background:var(--blue);
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:25px;
+}
+
+/* CHART CARD */
+.chart-card{
+    background:var(--card);
+    padding:25px;
+    border-radius:18px;
+    border:1px solid var(--border);
+}
+
+.chart-card h3{
+    margin-bottom:20px;
+}
+
+canvas{
+    width:100%;
+}
+
+/* RIGHT PANEL */
+.small-card{
+    background:var(--card);
+    padding:25px;
+    border-radius:18px;
+    border:1px solid var(--border);
+}
+
+.skill-box{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-top:20px;
+}
+
+.skill-box div{
+    background:var(--card2);
+    padding:15px;
+    border-radius:12px;
+    text-align:center;
+    font-size:14px;
+}
+
+.bottom{
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:25px;
+    margin-top:30px;
+}
+
+.improve-item{
+    background:var(--card2);
+    padding:20px;
+    border-radius:15px;
+    margin-top:15px;
+}
+
+.recent-item{
+    display:flex;
+    justify-content:space-between;
+    padding:15px;
+    border-bottom:1px solid rgba(255,255,255,0.05);
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div>
+        <div class="logo">PrepAI</div>
+        <div class="nav">
+            <a href="#" class="active">Dashboard</a>
+            <a href="interview.html">Mock Interviews</a>
+            <a href="#">Skill Library</a>
+            <a href="#">Leaderboard</a>
+            <a href="#">Settings</a>
+        </div>
+    </div>
+
+    <div class="profile">
+        <img src="https://i.pravatar.cc/100">
+        <div><strong>Alex Johnson</strong></div>
+        <div style="color:var(--muted);font-size:13px;">CS Senior • Stanford</div>
+    </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<div class="header">
+    <div>
+        <h1>Interview Analytics</h1>
+        <div class="subtitle">Review your AI-powered performance metrics and skill growth.</div>
+    </div>
+</div>
+
+<!-- METRICS -->
+<div class="metrics">
+    <div class="card">
+        <h4>Ready Score</h4>
+        <div class="big">84/100</div>
+        <div class="progress"><span style="width:84%"></span></div>
+    </div>
+
+    <div class="card">
+        <h4>Practice Hours</h4>
+        <div class="big">12.5h</div>
+        <div class="subtitle">Across 14 active sessions</div>
+    </div>
+
+    <div class="card">
+        <h4>Global Percentile</h4>
+        <div class="big">Top 12%</div>
+        <div class="subtitle">vs. 15,200 applicants</div>
+    </div>
+
+    <div class="card">
+        <h4>Success Rate</h4>
+        <div class="big">92%</div>
+        <div class="subtitle">Positive AI feedback ratio</div>
+    </div>
+</div>
+
+<div class="grid">
+
+<div class="chart-card">
+    <h3>Performance Trend</h3>
+    <canvas id="lineChart" height="120"></canvas>
+</div>
+
+<div class="small-card">
+    <h3>Skill Breakdown</h3>
+    <canvas id="radarChart" height="220"></canvas>
+
+    <div class="skill-box">
+        <div>Confidence<br><strong>78%</strong></div>
+        <div>Technical<br><strong>92%</strong></div>
+        <div>Communication<br><strong>64%</strong></div>
+        <div>Logic<br><strong>88%</strong></div>
+    </div>
+</div>
+
+</div>
+
+<div class="bottom">
+
+<div class="small-card">
+    <h3>Top Areas for Improvement</h3>
+    <div class="improve-item">
+        <strong>Reduce Filler Words</strong>
+        <div class="subtitle">You used “um” and “like” 14 times in your last session.</div>
+    </div>
+</div>
+
+<div class="small-card">
+    <h3>Recent Mock Interviews</h3>
+
+    <div class="recent-item">
+        <div>Technical: Google L4</div>
+        <div style="color:var(--green)">88/100</div>
+    </div>
+
+    <div class="recent-item">
+        <div>HR: Meta Culture Fit</div>
+        <div style="color:var(--green)">91/100</div>
+    </div>
+</div>
+
+</div>
+
+</div>
+
+<script>
+// LINE CHART
+const lineCanvas = document.getElementById("lineChart");
+const ctx = lineCanvas.getContext("2d");
+
+const data = [60, 68, 75, 82, 90];
+
+ctx.strokeStyle = "#2f8cff";
+ctx.lineWidth = 3;
+ctx.beginPath();
+
+data.forEach((val, i) => {
+    let x = i * 150;
+    let y = 150 - val;
+    if(i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+});
+ctx.stroke();
+
+// RADAR CHART
+const radarCanvas = document.getElementById("radarChart");
+const rtx = radarCanvas.getContext("2d");
+
+const skills = [78,92,64,88];
+const centerX = 150;
+const centerY = 120;
+const radius = 80;
+
+rtx.strokeStyle = "#2f8cff";
+rtx.fillStyle = "rgba(47,140,255,0.3)";
+rtx.beginPath();
+
+skills.forEach((val,i)=>{
+    const angle = (Math.PI*2/4)*i - Math.PI/2;
+    const r = radius*(val/100);
+    const x = centerX + r*Math.cos(angle);
+    const y = centerY + r*Math.sin(angle);
+    if(i===0) rtx.moveTo(x,y);
+    else rtx.lineTo(x,y);
+});
+rtx.closePath();
+rtx.fill();
+rtx.stroke();
+</script>
+
+</body>
+</html>

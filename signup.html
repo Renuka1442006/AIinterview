@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Student Account - InterviewAI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  background:#0d1b2a;
+  color:#fff;
+}
+
+/* LEFT SIDE */
+.left{
+  flex:1;
+  background:linear-gradient(rgba(13,27,42,0.75),rgba(13,27,42,0.85)),
+  url('https://images.unsplash.com/photo-1522071820081-009f0129c71c') center/cover no-repeat;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:80px;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:30px;
+}
+
+.logo-box{
+  width:40px;
+  height:40px;
+  background:#2f80ed;
+  border-radius:8px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+}
+
+.left h1{
+  font-size:48px;
+  font-weight:700;
+  line-height:1.2;
+  margin-bottom:20px;
+}
+
+.left h1 span{
+  color:#2f80ed;
+}
+
+.left p{
+  max-width:500px;
+  opacity:0.9;
+  margin-bottom:40px;
+}
+
+.students{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  margin-top:20px;
+}
+
+.students img{
+  width:35px;
+  height:35px;
+  border-radius:50%;
+  border:2px solid #fff;
+  margin-left:-10px;
+}
+
+/* RIGHT SIDE */
+.right{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:60px;
+  background:#0b1622;
+}
+
+.form-container{
+  width:100%;
+  max-width:400px;
+}
+
+.form-container h2{
+  font-size:28px;
+  margin-bottom:10px;
+}
+
+.form-container p{
+  opacity:0.7;
+  margin-bottom:30px;
+}
+
+/* Google Button */
+.google-btn{
+  width:100%;
+  padding:14px;
+  border-radius:10px;
+  border:1px solid #1e2d3d;
+  background:#0f2233;
+  color:#fff;
+  cursor:pointer;
+  margin-bottom:20px;
+}
+
+.divider{
+  text-align:center;
+  margin:20px 0;
+  opacity:0.5;
+  font-size:14px;
+}
+
+/* Inputs */
+.input-group{
+  margin-bottom:20px;
+}
+
+.input-group label{
+  display:block;
+  margin-bottom:8px;
+  font-size:14px;
+  opacity:0.8;
+}
+
+.input-group input,
+.input-group select{
+  width:100%;
+  padding:14px;
+  border-radius:10px;
+  border:1px solid #1e2d3d;
+  background:#0f2233;
+  color:#fff;
+  outline:none;
+}
+
+.input-group input:focus,
+.input-group select:focus{
+  border-color:#2f80ed;
+}
+
+/* Checkbox */
+.checkbox{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:14px;
+  margin-bottom:20px;
+}
+
+.checkbox a{
+  color:#2f80ed;
+  text-decoration:none;
+}
+
+/* Submit */
+.submit-btn{
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:12px;
+  background:#2f80ed;
+  color:#fff;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.submit-btn:hover{
+  background:#1c6ed5;
+}
+
+.login-link{
+  text-align:center;
+  margin-top:20px;
+  font-size:14px;
+}
+
+.login-link a{
+  color:#2f80ed;
+  text-decoration:none;
+}
+
+/* Responsive */
+@media(max-width:900px){
+  body{
+    flex-direction:column;
+  }
+  .left{
+    display:none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LEFT SIDE -->
+<div class="left">
+  <div class="logo">
+    <div class="logo-box">🎓</div>
+    <h2>InterviewAI</h2>
+  </div>
+
+  <h1>Master your next <br> <span>interview with AI.</span></h1>
+
+  <p>
+    Join thousands of students practicing technical and HR interviews
+    with real-time feedback and personalized coaching.
+  </p>
+
+  <div class="students">
+    <img src="https://randomuser.me/api/portraits/men/32.jpg">
+    <img src="https://randomuser.me/api/portraits/women/44.jpg">
+    <img src="https://randomuser.me/api/portraits/men/76.jpg">
+    <span style="margin-left:10px;">5,000+ students already joined</span>
+  </div>
+</div>
+
+<!-- RIGHT SIDE -->
+<div class="right">
+  <div class="form-container">
+    <h2>Create Student Account</h2>
+    <p>Start practicing for your dream job today.</p>
+
+    <button class="google-btn">Sign up with Google</button>
+
+    <div class="divider">OR CONTINUE WITH</div>
+
+    <form id="signupForm">
+
+      <div class="input-group">
+        <label>Full Name</label>
+        <input type="text" placeholder="Enter your full name" required>
+      </div>
+
+      <div class="input-group">
+        <label>College Email</label>
+        <input type="email" placeholder="name@college.edu" required>
+      </div>
+
+      <div class="input-group">
+        <label>Degree Program</label>
+        <select required>
+          <option value="">Select your degree</option>
+          <option>B.Tech</option>
+          <option>BCA</option>
+          <option>BBA</option>
+          <option>MCA</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" placeholder="Min. 8 characters" required minlength="8">
+      </div>
+
+      <div class="checkbox">
+        <input type="checkbox" required>
+        <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</span>
+      </div>
+
+      <button type="submit" class="submit-btn" onclick="window.location.href='dashboard.html'">Create Account</button>
+
+      <div class="login-link">
+        Already have an account? <a href="#">Log In</a>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<!--<script>
+document.getElementById("signupForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  alert("Account Created Successfully! 🚀");
+});
+</script>
+-->
+</body>
+</html>
